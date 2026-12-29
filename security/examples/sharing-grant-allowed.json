@@ -1,0 +1,23 @@
+{
+  "grant_id": "2f2b2a0a-3a0d-4e9c-84b5-872d9d374761",
+  "issuer_principal_id": "synthetic-owner-01",
+  "audience": {
+    "kind": "application",
+    "principal_id": "org.example.study-planner",
+    "verification": "verified"
+  },
+  "selection": {
+    "record_ids": ["b9f17d5e-5ee2-4b4b-a28a-8a21e1b50e18"],
+    "attachment_ids": [],
+    "include_history": false,
+    "include_relations": "selected-only"
+  },
+  "actions": ["read", "derive"],
+  "purpose": "Build a private weekly study plan for the owner.",
+  "issued_at": "2026-11-14T00:00:00Z",
+  "expires_at": "2026-12-14T00:00:00Z",
+  "status": "active",
+  "acknowledgements": {
+    "recipient_copy_limit_acknowledged": true
+  }
+}

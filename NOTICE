@@ -1,0 +1,19 @@
+PDH — Portable Personal Data Hub
+Copyright (c) 2026 Ghodrat Allah Modirian (OTMega)
+Licensed under the MIT License (see LICENSE).
+
+This repository does not vendor third-party code. The reference implementation
+installs these third-party packages at the pinned versions listed in
+reference/requirements.txt; each remains under its own license:
+
+- argon2-cffi, argon2-cffi-bindings (MIT)
+- attrs (MIT)
+- cffi (MIT-0)
+- cryptography (Apache-2.0 OR BSD-3-Clause)
+- jsonschema, jsonschema-specifications, referencing (MIT)
+- pycparser (BSD-3-Clause)
+- rfc8785 (Apache-2.0)
+- rpds-py (MIT)
+- typing_extensions (PSF-2.0)
+
+See reference/DEPENDENCY-PROVENANCE.md for sources and purpose.

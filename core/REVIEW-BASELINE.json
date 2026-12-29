@@ -1,0 +1,30 @@
+{
+  "baseline": 1,
+  "frozen_on": "29 Nov 2026",
+  "card": "core review",
+  "format_version": "0.1.0-draft.3",
+  "normalization": "SHA-256; .md, .json and .py hashed with LF line endings; other files byte for byte",
+  "files": {
+    "FILE-INGESTION-AND-CONFIRMATION.md": "f883ed7dccee36272be0e88638316fd0428699a96774dd5ed081216157643dc5",
+    "MIGRATION-PDH1.md": "635ab9e07d89057495da6b7f353a76b628ff1b7216a59aa6a00dbf9c16dfb797",
+    "README.md": "e7e43107f7a14377cf609b6d957fabad5bdf2135c0431f5525ced97d49d3469a",
+    "RECORD-TYPES.md": "5bef06c38cbdf6937806cde6f2884e92bba2361b4ae8140782cbf14254f08776",
+    "REVIEW.md": "24b77dfea3b00193b631bb47ebb45eebe0fbcb5a286d5035ebe2c2a3073cefc5",
+    "SPECIFICATION.md": "9b05c6e3a89f437d568ca8918e200d04175cc59c6f76d1ad510f6b4df94eadb8",
+    "STRUCTURE-AND-RULES.md": "8c39bea0010accf6bfaea7493e5702604ca642afe63c1931a324320dd02c8c8e",
+    "TAXONOMY-AND-RELATIONS.md": "cd7b03c5945fbf42442cc166074c0945d2ea609872cfb4619729d38c5d93405c",
+    "examples/attachments/synthetic-note.txt": "3883cc56cb83e5aec87b8c9114359c6f50dbfb63b5bdb9a50370ae2af8a9aafa",
+    "examples/excerpt.json": "ff9a144ee5c3929a0345339e2aa945edb320a419dfe64a1dc6fc3ded00491b5c",
+    "examples/references-only.json": "11a56ffbf780c1b893b3bf212cd250a901ac27d531bb8e91a9ecc6b286a2267c",
+    "examples/revision-history.json": "6b32a48b78c974e3a4a8f10ed532cf1d2c3928f39f1aa9d19a42544804bfdaad",
+    "examples/self-contained.json": "98cbdc22fdd39ff9be5d9e18f27f8cad3caf5dafefe47eb096c6e7889620ade3",
+    "examples/taxonomy-and-relations.json": "bfb6bfc85b8500986536eb29fce3dc34ce3b655223c4ccd3bcda75d04b6e4ab9",
+    "schema/pdh-package-0.1.schema.json": "30daeaa9209d4530913e925fd034cb3fc66ad9c8e3f0c88231da375eae90ec7b",
+    "tests/test_package_conformance.py": "1817a4112df6e2c77fd940590826c19edbd771849eab5901acf7e86a7d9ee529",
+    "tests/test_review_baseline.py": "c4f5ae0bc3d42612884f87b09c6014cbf091a6f5e0c8db7b2df8b9254edae58d",
+    "tests/test_review_consistency.py": "2a93381ebebb36f55bb0b259da3111758bff037e9c428f6550443b74d480e030",
+    "tests/test_scale_profile.py": "af9b1ac092b82e8276d6891629f95aedcd543c1bf0ee43da3dae8dd59cf3435d",
+    "tools/review_baseline.py": "b0058e35b67b4337c6648d418e18161c2cb38f40c51f2511775f3ea5316c6881",
+    "tools/validate.py": "c450e900c7100e82014191a94719805f095eb64694eb7431654349f6ed1558ba"
+  }
+}

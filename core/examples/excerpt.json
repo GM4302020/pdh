@@ -1,0 +1,49 @@
+{
+  "format": "PDH Portable Data",
+  "format_version": "0.1.0-draft.3",
+  "package_id": "c5f44ef6-1a55-4cb8-b688-4804adf14f2b",
+  "created_at": "2026-11-12T10:05:00Z",
+  "profile": "excerpt",
+  "history": {"mode": "current-only"},
+  "selection": {
+    "scope": "selected",
+    "closure": "partial",
+    "root_record_ids": ["9002095f-cbf3-41db-9448-2e168bb7aa1e"],
+    "omitted_record_count": 3
+  },
+  "records": [
+    {
+      "id": "9002095f-cbf3-41db-9448-2e168bb7aa1e",
+      "type": "urn:pdh:record-type:task",
+      "revision_id": "c6586226-a275-463a-8531-388ce1afec53",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic task",
+      "created_at": "2026-11-12T09:00:00Z",
+      "modified_at": "2026-11-12T09:00:00Z",
+      "language": "en",
+      "content": [
+        {
+          "media_type": "application/json",
+          "value": {"status": "open", "priority": "normal"}
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "urn:pdh:relation:supports-project",
+          "external_uri": "urn:pdh:omitted-record:synthetic-project"
+        }
+      ],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-12T09:00:00Z"
+      },
+      "extensions": {}
+    }
+  ],
+  "record_revisions": [],
+  "attachments": [],
+  "extensions": {}
+}

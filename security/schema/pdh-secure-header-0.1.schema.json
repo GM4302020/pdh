@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pdh.example/spec/0.1/schema/pdh-secure-header-0.1.schema.json",
+  "title": "PDH secure header",
+  "description": "Public metadata required to locate and authenticate encrypted PDH objects. It contains no personal content or secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "wire_version", "package_id", "cipher_suite", "nonce_prefix", "object_count", "ciphertext_lengths", "envelopes"],
+  "properties": {
+    "format": { "const": "pdh-secure-1" },
+    "wire_version": { "const": 1 },
+    "package_id": { "type": "string", "format": "uuid" },
+    "cipher_suite": { "const": "AES-256-GCM" },
+    "nonce_prefix": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+    "object_count": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "ciphertext_lengths": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "minimum": 16, "maximum": 1099511627776 }
+    },
+    "envelopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/envelope" }
+    }
+  },
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelope_id", "recipient_type", "algorithm"],
+      "properties": {
+        "envelope_id": { "type": "string", "format": "uuid" },
+        "recipient_type": { "enum": ["passphrase", "recipient"] },
+        "algorithm": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "argon2id": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "salt", "memory_kib", "iterations", "parallelism", "wrap_nonce", "wrapped_cek"],
+          "properties": {
+            "version": { "const": 19 },
+            "salt": { "type": "string", "pattern": "^[A-Za-z0-9_-]{22,}$" },
+            "memory_kib": { "type": "integer", "minimum": 8192 },
+            "iterations": { "type": "integer", "minimum": 1 },
+            "parallelism": { "type": "integer", "minimum": 1 },
+            "wrap_nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16}$" },
+            "wrapped_cek": { "type": "string", "minLength": 24 }
+          }
+        },
+        "hpke": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["suite", "recipient_key_fingerprint", "encapsulated_key", "ciphertext"],
+          "properties": {
+            "suite": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "recipient_key_fingerprint": { "type": "string", "minLength": 16, "maxLength": 256 },
+            "encapsulated_key": { "type": "string", "minLength": 1 },
+            "ciphertext": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

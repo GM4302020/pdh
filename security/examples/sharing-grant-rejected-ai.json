@@ -1,0 +1,23 @@
+{
+  "grant_id": "742ca264-8b3a-48f4-ae85-4d74c0520a4f",
+  "issuer_principal_id": "synthetic-owner-01",
+  "audience": {
+    "kind": "model",
+    "principal_id": "org.example.model",
+    "verification": "verified"
+  },
+  "selection": {
+    "record_ids": ["b9f17d5e-5ee2-4b4b-a28a-8a21e1b50e18"],
+    "attachment_ids": [],
+    "include_history": true,
+    "include_relations": "closure"
+  },
+  "actions": ["read", "derive"],
+  "purpose": "Generate a summary.",
+  "issued_at": "2026-11-14T00:00:00Z",
+  "expires_at": null,
+  "status": "active",
+  "acknowledgements": {
+    "recipient_copy_limit_acknowledged": false
+  }
+}

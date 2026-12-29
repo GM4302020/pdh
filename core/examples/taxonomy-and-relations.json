@@ -1,0 +1,160 @@
+{
+  "format": "PDH Portable Data",
+  "format_version": "0.1.0-draft.3",
+  "package_id": "5ee9ef03-9562-42da-b146-b6c67c58bc51",
+  "created_at": "2026-11-13T08:00:00Z",
+  "profile": "excerpt",
+  "history": {"mode": "current-only"},
+  "selection": {
+    "scope": "selected",
+    "closure": "complete",
+    "root_record_ids": ["e74ba9e3-ce37-4e68-bf24-3037c2a1e15c"]
+  },
+  "records": [
+    {
+      "id": "e74ba9e3-ce37-4e68-bf24-3037c2a1e15c",
+      "type": "urn:pdh:record-type:work-procedure",
+      "revision_id": "8cfaa0fe-3089-4cdf-ae62-a3208ad11b68",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "My editable synthetic caption",
+      "created_at": "2026-11-13T07:00:00Z",
+      "modified_at": "2026-11-13T07:30:00Z",
+      "language": "en",
+      "content": [
+        {
+          "media_type": "text/markdown",
+          "value": "A synthetic procedure linked to several organizational contexts."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "urn:pdh:relation:classified-as",
+          "record_id": "1cb411bf-f895-4b44-b254-a53a18e9442d"
+        },
+        {
+          "predicate": "urn:pdh:relation:supports-project",
+          "record_id": "4013e1e9-024e-4d12-926d-1dded74412c4"
+        },
+        {
+          "predicate": "urn:pdh:relation:belongs-to-area",
+          "record_id": "d07ed5ff-4a2c-4c0d-8a99-cce8f9133824"
+        },
+        {
+          "predicate": "urn:pdh:relation:resource-for",
+          "record_id": "5bb3026a-46c3-452b-9467-9c3f3795de81"
+        }
+      ],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-13T07:00:00Z"
+      },
+      "extensions": {}
+    },
+    {
+      "id": "1cb411bf-f895-4b44-b254-a53a18e9442d",
+      "type": "urn:pdh:record-type:concept",
+      "revision_id": "cf80a9d8-81b6-42a2-ad1d-5dcac24cbad7",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic employment concept",
+      "created_at": "2026-11-13T07:00:00Z",
+      "modified_at": "2026-11-13T07:00:00Z",
+      "content": [
+        {
+          "media_type": "application/json",
+          "value": {
+            "notation": "career.employment",
+            "scheme_uri": "urn:pdh:concept-scheme:initial:0.1",
+            "preferred_labels": {"en": "Employment"}
+          }
+        }
+      ],
+      "relations": [],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-13T07:00:00Z"
+      },
+      "extensions": {}
+    },
+    {
+      "id": "4013e1e9-024e-4d12-926d-1dded74412c4",
+      "type": "urn:pdh:record-type:project",
+      "revision_id": "8da6f088-7c87-48e2-9bc3-4729cab08704",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic handbook project",
+      "created_at": "2026-11-13T07:00:00Z",
+      "modified_at": "2026-11-13T07:00:00Z",
+      "content": [
+        {
+          "media_type": "application/json",
+          "value": {"status": "active", "summary": "A synthetic finite effort."}
+        }
+      ],
+      "relations": [],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-13T07:00:00Z"
+      },
+      "extensions": {}
+    },
+    {
+      "id": "d07ed5ff-4a2c-4c0d-8a99-cce8f9133824",
+      "type": "urn:pdh:record-type:area",
+      "revision_id": "e1bc0f20-0a20-4553-bf6f-218811b68dd7",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic career area",
+      "created_at": "2026-11-13T07:00:00Z",
+      "modified_at": "2026-11-13T07:00:00Z",
+      "content": [
+        {
+          "media_type": "application/json",
+          "value": {"summary": "An ongoing synthetic responsibility."}
+        }
+      ],
+      "relations": [],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-13T07:00:00Z"
+      },
+      "extensions": {}
+    },
+    {
+      "id": "5bb3026a-46c3-452b-9467-9c3f3795de81",
+      "type": "urn:pdh:record-type:resource-collection",
+      "revision_id": "1d6bb2ee-6244-4a33-ac28-9c1b71b5b825",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic career references",
+      "created_at": "2026-11-13T07:00:00Z",
+      "modified_at": "2026-11-13T07:00:00Z",
+      "content": [
+        {
+          "media_type": "application/json",
+          "value": {"summary": "A synthetic topic-oriented collection."}
+        }
+      ],
+      "relations": [],
+      "attachment_ids": [],
+      "provenance": {
+        "source_type": "user-authored",
+        "captured_at": "2026-11-13T07:00:00Z"
+      },
+      "extensions": {}
+    }
+  ],
+  "record_revisions": [],
+  "attachments": [],
+  "extensions": {}
+}

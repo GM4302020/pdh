@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pdh:draft:package:0.1",
+  "title": "PDH portable package draft 0.1",
+  "description": "Logical manifest for a portable PDH package. This is a review draft, not a security or encryption specification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "package_id",
+    "created_at",
+    "profile",
+    "history",
+    "selection",
+    "records",
+    "record_revisions",
+    "attachments",
+    "extensions"
+  ],
+  "properties": {
+    "format": {"const": "PDH Portable Data"},
+    "format_version": {"const": "0.1.0-draft.3"},
+    "package_id": {"type": "string", "format": "uuid"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "profile": {"enum": ["self-contained", "excerpt", "references-only"]},
+    "history": {"$ref": "#/$defs/history_selection"},
+    "selection": {"$ref": "#/$defs/selection"},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/record"}
+    },
+    "record_revisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/record"}
+    },
+    "attachments": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/attachment"}
+    },
+    "extensions": {"$ref": "#/$defs/extensions"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "history": {"properties": {"mode": {"const": "current-only"}}}
+        }
+      },
+      "then": {"properties": {"record_revisions": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"profile": {"const": "self-contained"}}},
+      "then": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "properties": {"disposition": {"const": "embedded"}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"profile": {"const": "references-only"}}},
+      "then": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "properties": {"disposition": {"const": "external"}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "history_selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["current-only", "include-history"]},
+        "depth": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1},
+            {"const": "all"}
+          ]
+        },
+        "closure": {"enum": ["complete", "partial"]},
+        "omitted_revision_count": {"type": "integer", "minimum": 0}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"mode": {"const": "current-only"}}},
+          "then": {
+            "not": {
+              "anyOf": [
+                {"required": ["depth"]},
+                {"required": ["closure"]},
+                {"required": ["omitted_revision_count"]}
+              ]
+            }
+          }
+        },
+        {
+          "if": {"properties": {"mode": {"const": "include-history"}}},
+          "then": {"required": ["depth", "closure"]}
+        }
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "closure", "root_record_ids"],
+      "properties": {
+        "scope": {"enum": ["all", "selected"]},
+        "closure": {"enum": ["complete", "partial"]},
+        "root_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "format": "uuid"}
+        },
+        "omitted_record_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "revision_id",
+        "revision",
+        "change_kind",
+        "state",
+        "created_at",
+        "modified_at",
+        "content",
+        "relations",
+        "attachment_ids",
+        "provenance",
+        "extensions"
+      ],
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "type": {"type": "string", "format": "uri"},
+        "revision_id": {"type": "string", "format": "uuid"},
+        "revision": {"type": "integer", "minimum": 1},
+        "parent_revision_id": {"type": "string", "format": "uuid"},
+        "change_kind": {
+          "enum": ["create", "update", "restore", "archive", "unarchive", "delete", "merge"]
+        },
+        "restored_from_revision_id": {"type": "string", "format": "uuid"},
+        "restored_from_revision": {"type": "integer", "minimum": 1},
+        "state": {"enum": ["active", "archived", "deleted"]},
+        "title": {
+          "type": "string",
+          "maxLength": 4096,
+          "description": "User-editable display caption. It is not identity and does not change the record type."
+        },
+        "created_at": {"type": "string", "format": "date-time"},
+        "modified_at": {"type": "string", "format": "date-time"},
+        "archived_at": {"type": "string", "format": "date-time"},
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        "content": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/content_block"}
+        },
+        "relations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/relation"}
+        },
+        "attachment_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "format": "uuid"}
+        },
+        "ingestion": {"$ref": "#/$defs/ingestion"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "extensions": {"$ref": "#/$defs/extensions"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"revision": {"const": 1}}},
+          "then": {
+            "properties": {"change_kind": {"const": "create"}},
+            "not": {"required": ["parent_revision_id"]}
+          },
+          "else": {
+            "required": ["parent_revision_id"],
+            "properties": {"change_kind": {"not": {"const": "create"}}}
+          }
+        },
+        {
+          "if": {"properties": {"change_kind": {"const": "restore"}}},
+          "then": {"required": ["restored_from_revision_id", "restored_from_revision"]},
+          "else": {
+            "not": {
+              "anyOf": [
+                {"required": ["restored_from_revision_id"]},
+                {"required": ["restored_from_revision"]}
+              ]
+            }
+          }
+        },
+        {
+          "if": {"properties": {"state": {"enum": ["active", "archived"]}}},
+          "then": {"properties": {"content": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "archived"}}},
+          "then": {"required": ["archived_at"]}
+        },
+        {
+          "if": {"properties": {"state": {"const": "active"}}},
+          "then": {"not": {"required": ["archived_at"]}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "deleted"}}},
+          "then": {
+            "properties": {
+              "content": {"maxItems": 0},
+              "attachment_ids": {"maxItems": 0}
+            },
+            "not": {
+              "anyOf": [
+                {"required": ["title"]},
+                {"required": ["ingestion"]}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "content_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media_type", "value"],
+      "properties": {
+        "media_type": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "value": {
+          "type": ["string", "object", "array", "number", "boolean", "null"]
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate"],
+      "properties": {
+        "predicate": {"type": "string", "format": "uri"},
+        "record_id": {"type": "string", "format": "uuid"},
+        "external_uri": {"type": "string", "format": "uri"}
+      },
+      "oneOf": [
+        {"required": ["record_id"], "not": {"required": ["external_uri"]}},
+        {"required": ["external_uri"], "not": {"required": ["record_id"]}}
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "captured_at"],
+      "properties": {
+        "source_type": {"enum": ["user-authored", "imported", "derived"]},
+        "captured_at": {"type": "string", "format": "date-time"},
+        "source_uri": {"type": "string", "format": "uri"},
+        "source_digest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "ingestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_attachment_ids", "extraction_scope", "owner_confirmation"],
+      "properties": {
+        "source_attachment_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "format": "uuid"}
+        },
+        "extraction_scope": {
+          "enum": ["metadata-only", "key-facts", "summary", "transcript", "structured-extraction", "custom"]
+        },
+        "owner_confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "confirmed_at"],
+          "properties": {
+            "status": {"const": "confirmed"},
+            "confirmed_at": {"type": "string", "format": "date-time"}
+          }
+        }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "media_type",
+        "byte_length",
+        "sha256",
+        "disposition",
+        "extensions"
+      ],
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "media_type": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "byte_length": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "disposition": {"enum": ["embedded", "external"]},
+        "member_path": {
+          "type": "string",
+          "pattern": "^attachments/[A-Za-z0-9][A-Za-z0-9._/-]*$"
+        },
+        "locator": {"type": "string", "format": "uri"},
+        "original_name": {"type": "string", "maxLength": 4096},
+        "extensions": {"$ref": "#/$defs/extensions"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"disposition": {"const": "embedded"}}},
+          "then": {"required": ["member_path"], "not": {"required": ["locator"]}}
+        },
+        {
+          "if": {"properties": {"disposition": {"const": "external"}}},
+          "then": {"required": ["locator"], "not": {"required": ["member_path"]}}
+        }
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {"format": "uri"},
+      "additionalProperties": true
+    }
+  }
+}

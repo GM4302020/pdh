@@ -1,0 +1,20 @@
+{
+  "expected_attachment_base64": [
+    "UERIIHN5bnRoZXRpYyBhdHRhY2htZW50IHZlY3RvciBvbmx5"
+  ],
+  "expected_manifest": {
+    "format": "pdh-package",
+    "format_version": "0.1.0-draft.3",
+    "records": [
+      {
+        "id": "synthetic-vector-001",
+        "title": "Synthetic vector only"
+      }
+    ]
+  },
+  "package_base64": "UERIU0VDMDEBAAACKnsiY2lwaGVyX3N1aXRlIjoiQUVTLTI1Ni1HQ00iLCJjaXBoZXJ0ZXh0X2xlbmd0aHMiOlsxNDcsNTJdLCJlbnZlbG9wZXMiOlt7ImFsZ29yaXRobSI6IkFyZ29uMmlkK0FFUy0yNTYtR0NNIiwiYXJnb24yaWQiOnsiaXRlcmF0aW9ucyI6MywibWVtb3J5X2tpYiI6NjU1MzYsInBhcmFsbGVsaXNtIjo0LCJzYWx0IjoiS1NvckxDMHVMekF4TWpNME5UWTNPQSIsInZlcnNpb24iOjE5LCJ3cmFwX25vbmNlIjoiT1RvN1BEMC1QMEJCUWtORSIsIndyYXBwZWRfY2VrIjoiT2hZb2FGcVNfS21VT1JoTUFQTHV1TFhzMERBMENMNW9DdDdTTEwyT2ctQ01yLVR6bUFxZDJNbDJobENLNzEyNSJ9LCJlbnZlbG9wZV9pZCI6IjU1NTY1NzU4LTU5NWEtNWI1Yy01ZDVlLTVmNjA2MTYyNjM2NCIsInJlY2lwaWVudF90eXBlIjoicGFzc3BocmFzZSJ9XSwiZm9ybWF0IjoicGRoLXNlY3VyZS0xIiwibm9uY2VfcHJlZml4IjoiSVNJakpDVW1KeWciLCJvYmplY3RfY291bnQiOjIsInBhY2thZ2VfaWQiOiI0NTQ2NDc0OC00OTRhLTRiNGMtNGQ0ZS00ZjUwNTE1MjUzNTQiLCJ3aXJlX3ZlcnNpb24iOjF9AAAAAAAAAJMTxJihunn2pBx0TBjwrdLDEpbo+yeq3VhpLrFZEWDX3EadQ37Vbyy+gbb4rGYfQwbxHgeCKisqAmpFkMTmcr7tAQ8X2Km+KWxMOGQqx3KWyu6uTGP6wQH0mb6MAfTaMD9ll+sZLCLw428uw7HGmkh/N566HTpNRHLXeFlh+NZC/uYrl+qU4rwe9+tsq3ApUtAW/EwAAAAAAAAANHLafC+Kwtnx6xfanr0UioTMzQiTnaq694T2liid2Xm0B9H3lOLWESU0PUbIclDDxV/2NbM=",
+  "package_sha256": "215c5b3c8d4cd16224314680456d2ba407da3759e342cf941ea16569c307eec5",
+  "public_test_passphrase": "PDH-TEST-VECTOR-ONLY-DO-NOT-USE-01",
+  "vector_id": "pdh-secure-1-passphrase-001",
+  "warning": "Public synthetic test material only. Never use in an application."
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pdh.example/spec/0.1/schema/pdh-sharing-grant-0.1.schema.json",
+  "title": "PDH sharing grant",
+  "description": "A least-privilege consent record. It intentionally contains no passwords, keys, bearer tokens, or plaintext PDH content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grant_id",
+    "issuer_principal_id",
+    "audience",
+    "selection",
+    "actions",
+    "purpose",
+    "issued_at",
+    "expires_at",
+    "status",
+    "acknowledgements"
+  ],
+  "properties": {
+    "grant_id": { "type": "string", "format": "uuid" },
+    "issuer_principal_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "principal_id", "verification"],
+      "properties": {
+        "kind": { "enum": ["person", "application", "model", "service"] },
+        "principal_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "verification": { "enum": ["verified", "unverified"] }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_ids", "attachment_ids", "include_history", "include_relations"],
+      "properties": {
+        "record_ids": { "type": "array", "items": { "type": "string", "format": "uuid" }, "uniqueItems": true },
+        "attachment_ids": { "type": "array", "items": { "type": "string", "format": "uuid" }, "uniqueItems": true },
+        "include_history": { "type": "boolean" },
+        "include_relations": { "enum": ["none", "selected-only", "closure"] }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "enum": ["read", "copy", "derive", "export", "write"] },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "status": { "enum": ["active", "revoked", "expired"] },
+    "acknowledgements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipient_copy_limit_acknowledged"],
+      "properties": {
+        "recipient_copy_limit_acknowledged": { "const": true }
+      }
+    },
+    "ai_processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plaintext_leaves_device", "provider_retention_disclosed", "policy_url"],
+      "properties": {
+        "plaintext_leaves_device": { "type": "boolean" },
+        "provider_retention_disclosed": { "type": "boolean" },
+        "policy_url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}

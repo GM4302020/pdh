@@ -1,0 +1,81 @@
+{
+  "expected_manifest": {
+    "attachments": [
+      {
+        "byte_length": 39,
+        "disposition": "embedded",
+        "extensions": {},
+        "id": "9ac2805d-dba9-4165-991b-b1d746bc33a8",
+        "media_type": "text/plain",
+        "member_path": "attachments/synthetic-note.txt",
+        "original_name": "synthetic-note.txt",
+        "sha256": "3883cc56cb83e5aec87b8c9114359c6f50dbfb63b5bdb9a50370ae2af8a9aafa"
+      }
+    ],
+    "created_at": "2026-11-12T10:00:00Z",
+    "extensions": {},
+    "format": "PDH Portable Data",
+    "format_version": "0.1.0-draft.3",
+    "history": {
+      "mode": "current-only"
+    },
+    "package_id": "4c68153b-0288-4ef4-8f2f-cd346e2db0cf",
+    "profile": "self-contained",
+    "record_revisions": [],
+    "records": [
+      {
+        "attachment_ids": [
+          "9ac2805d-dba9-4165-991b-b1d746bc33a8"
+        ],
+        "change_kind": "create",
+        "content": [
+          {
+            "media_type": "text/markdown",
+            "value": "A synthetic note used only for format validation."
+          }
+        ],
+        "created_at": "2026-11-10T08:00:00Z",
+        "extensions": {},
+        "id": "253f1b1d-c955-4778-9fc2-3c6d54bd2808",
+        "ingestion": {
+          "extraction_scope": "metadata-only",
+          "owner_confirmation": {
+            "confirmed_at": "2026-11-10T08:01:00Z",
+            "status": "confirmed"
+          },
+          "source_attachment_ids": [
+            "9ac2805d-dba9-4165-991b-b1d746bc33a8"
+          ]
+        },
+        "language": "en",
+        "modified_at": "2026-11-11T09:30:00Z",
+        "provenance": {
+          "captured_at": "2026-11-10T08:00:00Z",
+          "source_type": "derived"
+        },
+        "relations": [],
+        "revision": 1,
+        "revision_id": "d967a4ba-ef18-4527-95e8-086a2949e457",
+        "state": "active",
+        "title": "Synthetic workshop note",
+        "type": "urn:pdh:record-type:knowledge-note"
+      }
+    ],
+    "selection": {
+      "closure": "complete",
+      "root_record_ids": [
+        "253f1b1d-c955-4778-9fc2-3c6d54bd2808"
+      ],
+      "scope": "selected"
+    }
+  },
+  "expected_members_base64": {
+    "attachments/synthetic-note.txt": "VGhpcyBpcyBzeW50aGV0aWMgUERIIGV4YW1wbGUgY29udGVudC4K"
+  },
+  "package_base64": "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",
+  "package_sha256": "04d1ed3c63a54053c729da229a5b6ba564ff2e9d2be725ca6f1703232c3d4e7d",
+  "public_test_passphrase": "PDH-TEST-VECTOR-ONLY-DO-NOT-USE-02",
+  "source": "core review baseline 1, examples/self-contained.json",
+  "vector_id": "pdh-secure-1-portable-002",
+  "warning": "Public synthetic test material only. Never use in an application."
+}

@@ -1,0 +1,25 @@
+{
+  "format": "pdh-secure-1",
+  "wire_version": 1,
+  "package_id": "c9c0df77-4252-4b76-9d39-6024d8d92fa2",
+  "cipher_suite": "AES-256-GCM",
+  "nonce_prefix": "AbCdEfGhIjk",
+  "object_count": 2,
+  "ciphertext_lengths": [144, 64],
+  "envelopes": [
+    {
+      "envelope_id": "4bc11491-05c2-411b-bd59-cc5a410fc2a4",
+      "recipient_type": "passphrase",
+      "algorithm": "Argon2id+AES-256-GCM",
+      "argon2id": {
+        "version": 19,
+        "salt": "GkT6NS8pUu1Fd4d3Xn01Qw",
+        "memory_kib": 65536,
+        "iterations": 3,
+        "parallelism": 4,
+        "wrap_nonce": "k91ZDgY2JydsZ-4s",
+        "wrapped_cek": "synthetic-header-fixture-not-a-secret"
+      }
+    }
+  ]
+}

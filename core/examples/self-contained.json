@@ -1,0 +1,62 @@
+{
+  "format": "PDH Portable Data",
+  "format_version": "0.1.0-draft.3",
+  "package_id": "4c68153b-0288-4ef4-8f2f-cd346e2db0cf",
+  "created_at": "2026-11-12T10:00:00Z",
+  "profile": "self-contained",
+  "history": {"mode": "current-only"},
+  "selection": {
+    "scope": "selected",
+    "closure": "complete",
+    "root_record_ids": ["253f1b1d-c955-4778-9fc2-3c6d54bd2808"]
+  },
+  "records": [
+    {
+      "id": "253f1b1d-c955-4778-9fc2-3c6d54bd2808",
+      "type": "urn:pdh:record-type:knowledge-note",
+      "revision_id": "d967a4ba-ef18-4527-95e8-086a2949e457",
+      "revision": 1,
+      "change_kind": "create",
+      "state": "active",
+      "title": "Synthetic workshop note",
+      "created_at": "2026-11-10T08:00:00Z",
+      "modified_at": "2026-11-11T09:30:00Z",
+      "language": "en",
+      "content": [
+        {
+          "media_type": "text/markdown",
+          "value": "A synthetic note used only for format validation."
+        }
+      ],
+      "relations": [],
+      "attachment_ids": ["9ac2805d-dba9-4165-991b-b1d746bc33a8"],
+      "ingestion": {
+        "source_attachment_ids": ["9ac2805d-dba9-4165-991b-b1d746bc33a8"],
+        "extraction_scope": "metadata-only",
+        "owner_confirmation": {
+          "status": "confirmed",
+          "confirmed_at": "2026-11-10T08:01:00Z"
+        }
+      },
+      "provenance": {
+        "source_type": "derived",
+        "captured_at": "2026-11-10T08:00:00Z"
+      },
+      "extensions": {}
+    }
+  ],
+  "record_revisions": [],
+  "attachments": [
+    {
+      "id": "9ac2805d-dba9-4165-991b-b1d746bc33a8",
+      "media_type": "text/plain",
+      "byte_length": 39,
+      "sha256": "3883cc56cb83e5aec87b8c9114359c6f50dbfb63b5bdb9a50370ae2af8a9aafa",
+      "disposition": "embedded",
+      "member_path": "attachments/synthetic-note.txt",
+      "original_name": "synthetic-note.txt",
+      "extensions": {}
+    }
+  ],
+  "extensions": {}
+}
