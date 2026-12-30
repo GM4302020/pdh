@@ -9,6 +9,7 @@ than the PDH maintainers.
 
 | Date | Item |
 |---|---|
+| 30 Dec 2026 | Announcement post on LinkedIn: [linkedin.com/posts/ghodrat-modirian_...](https://www.linkedin.com/posts/ghodrat-modirian_dataportability-personaldata-aimemory-share-7543996801352388609-wDqP/). |
 | 30 Dec 2026 | `pdh-tools` 0.1.0a3 published on PyPI through trusted publishing: [pypi.org/project/pdh-tools](https://pypi.org/project/pdh-tools/). |
 | 30 Dec 2026 | Release 0.1.0-draft.3.1 archived on Zenodo; concept DOI [10.5281/zenodo.25786869](https://doi.org/10.5281/zenodo.25786869). |
 | 30 Dec 2026 | Interop mapping draft with Portable Memory (`.mem`) published: [docs/INTEROP-PORTABLE-MEMORY.md](docs/INTEROP-PORTABLE-MEMORY.md); coordination issue [MacPaw/portable-memory#53](https://github.com/MacPaw/portable-memory/issues/53). |
