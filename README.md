@@ -1,6 +1,7 @@
 # PDH — Portable Personal Data Hub
 
 [![tests](https://github.com/GM4302020/pdh/actions/workflows/tests.yml/badge.svg)](https://github.com/GM4302020/pdh/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25786869.svg)](https://doi.org/10.5281/zenodo.25786869)
 
 PDH is an open, vendor-neutral format for carrying a person's knowledge between
 products, models, and providers without losing its history, structure, or
@@ -82,7 +83,8 @@ MCP knowledge-graph memory servers, and Solid personal data stores.
 
 ## Citing
 
-GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff).
+GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff). Every release is archived on
+Zenodo: cite all versions with [10.5281/zenodo.25786869](https://doi.org/10.5281/zenodo.25786869).
 
 ## License
 

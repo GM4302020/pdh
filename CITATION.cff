@@ -12,10 +12,18 @@ authors:
   - family-names: Modirian
     given-names: Ghodrat Allah
     affiliation: OTMega
-version: 0.1.0-draft.3
+version: 0.1.0-draft.3.1
+doi: 10.5281/zenodo.25786869
 date-released: 2026-12-30
 license: MIT
 repository-code: "https://github.com/GM4302020/pdh"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25786869
+    description: Concept DOI for all versions (resolves to the latest)
+  - type: doi
+    value: 10.5281/zenodo.25786870
+    description: DOI of version 0.1.0-draft.3.1
 keywords:
   - personal data
   - data portability
