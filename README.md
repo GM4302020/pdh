@@ -75,6 +75,10 @@ work includes the [Open Memory Protocol](https://github.com/SMJAI/open-memory-pr
 the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format),
 MCP knowledge-graph memory servers, and Solid personal data stores.
 
+## News
+
+Announcements and independent coverage are tracked in [NEWS.md](NEWS.md).
+
 ## Contributing and security
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.

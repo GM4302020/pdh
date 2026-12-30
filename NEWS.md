@@ -1,0 +1,23 @@
+# News and coverage
+
+This page tracks PDH announcements and, separately, what others have written about PDH.
+The second list is kept for readers, reviewers, and future encyclopedia editors who need
+independent sources; entries there are added only when they are published by someone other
+than the PDH maintainers.
+
+## Announcements (by the maintainers)
+
+| Date | Item |
+|---|---|
+| 30 Dec 2026 | Release 0.1.0-draft.3.1 archived on Zenodo; concept DOI [10.5281/zenodo.25786869](https://doi.org/10.5281/zenodo.25786869). |
+| 30 Dec 2026 | Interop mapping draft with Portable Memory (`.mem`) published: [docs/INTEROP-PORTABLE-MEMORY.md](docs/INTEROP-PORTABLE-MEMORY.md); coordination issue [MacPaw/portable-memory#53](https://github.com/MacPaw/portable-memory/issues/53). |
+| 30 Dec 2026 | First public draft, 0.1.0-draft.3: specification, JSON Schemas, validators, reference reader/writer, synthetic test vectors. |
+
+## Independent coverage and mentions
+
+Articles, papers, talks, standards documents, and implementations by people or organizations
+not affiliated with PDH. Please open an issue or pull request to add one.
+
+| Date | Source | Type | Link |
+|---|---|---|---|
+| — | none yet | — | — |
