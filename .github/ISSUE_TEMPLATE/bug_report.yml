@@ -1,0 +1,37 @@
+name: Bug report
+description: A validator, schema, or reference tool behaves differently from the specification.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. Never paste real personal data, passphrases, or keys.
+        Report security vulnerabilities privately from the Security tab, not here.
+  - type: input
+    id: version
+    attributes:
+      label: PDH format version
+      placeholder: 0.1.0-draft.3
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [core, security, reference, docs]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Commands and a small synthetic manifest or fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: Cite the specification section you expected to apply.
+    validations:
+      required: true

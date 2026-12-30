@@ -1,0 +1,29 @@
+name: Specification change
+description: Propose a change to the specification, schemas, or wire format.
+labels: [spec]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PDH must stay vendor-neutral: no change may make a specific model, embedding, retrieval method,
+        network service, or vendor account a requirement for validating, keeping, or moving a package.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Affected files and sections (specification text, schema, examples, tests).
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      description: Does this start a new review baseline? How do existing packages behave?
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+{
+  "title": "PDH: Portable Personal Data Hub",
+  "upload_type": "software",
+  "description": "An open, vendor-neutral format for carrying a person's knowledge between products, models, and providers without losing its history, structure, or consent boundaries. Draft release; the security design has not been independently reviewed.",
+  "creators": [
+    {"name": "Modirian, Ghodrat Allah", "affiliation": "OTMega"}
+  ],
+  "license": "MIT",
+  "keywords": ["personal data", "data portability", "knowledge management", "AI memory", "encryption", "JSON Schema"],
+  "access_right": "open"
+}

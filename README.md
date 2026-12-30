@@ -1,5 +1,7 @@
 # PDH — Portable Personal Data Hub
 
+[![tests](https://github.com/GM4302020/pdh/actions/workflows/tests.yml/badge.svg)](https://github.com/GM4302020/pdh/actions/workflows/tests.yml)
+
 PDH is an open, vendor-neutral format for carrying a person's knowledge between
 products, models, and providers without losing its history, structure, or
 consent boundaries. A `.pdh` package is an owner-selected, portable export of a
@@ -68,6 +70,10 @@ MCP knowledge-graph memory servers, and Solid personal data stores.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 - Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 - Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Citing
+
+GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff).
 
 ## License
 
