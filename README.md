@@ -40,6 +40,15 @@ package.
 
 ## Quick start
 
+Command line tools (once published on PyPI):
+
+```sh
+pip install "pdh-tools[reference]"
+pdh validate core/examples/self-contained.json --member-root core/examples
+```
+
+From a clone of this repository:
+
 ```sh
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r reference/requirements.txt

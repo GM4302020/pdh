@@ -24,3 +24,17 @@ jobs:
       - run: cd core && python -m unittest discover -s tests
       - run: cd security && python -m unittest discover -s tests
       - run: cd reference && python -m unittest discover -s tests
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      - run: pip install "$(ls dist/*.whl)[reference]"
+      - run: pdh version
+      - run: pdh validate core/examples/self-contained.json --member-root core/examples
+      - run: pdh header security/examples/secure-header-allowed.json

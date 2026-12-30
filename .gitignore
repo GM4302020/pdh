@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 *.pdhkey
 .pytest_cache/
+dist/
+build/
+*.egg-info/

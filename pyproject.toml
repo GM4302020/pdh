@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdh-tools"
+dynamic = ["version"]
+description = "Validators and reference reader/writer for PDH, an open format for portable, history-preserving personal knowledge (draft)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Ghodrat Allah Modirian (OTMega)" }]
+keywords = ["personal data", "data portability", "knowledge management", "ai memory", "encryption", "json schema"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = ["jsonschema>=4.26"]
+
+[project.optional-dependencies]
+reference = ["argon2-cffi>=25.1", "cryptography>=46.0", "rfc8785>=0.1.4"]
+
+[project.scripts]
+pdh = "pdh_tools.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/GM4302020/pdh"
+Issues = "https://github.com/GM4302020/pdh/issues"
+Changelog = "https://github.com/GM4302020/pdh/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "python/pdh_tools/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/pdh_tools"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"core/schema" = "pdh_tools/core/schema"
+"core/tools" = "pdh_tools/core/tools"
+"core/REVIEW-BASELINE.json" = "pdh_tools/core/REVIEW-BASELINE.json"
+"security/schema" = "pdh_tools/security/schema"
+"security/tools" = "pdh_tools/security/tools"
+"reference/src" = "pdh_tools/reference/src"
+
+[tool.hatch.build.targets.sdist]
+include = ["python", "core", "security", "reference", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
