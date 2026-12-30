@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/GM4302020/pdh/actions/workflows/tests.yml/badge.svg)](https://github.com/GM4302020/pdh/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25786869.svg)](https://doi.org/10.5281/zenodo.25786869)
+[![PyPI](https://img.shields.io/pypi/v/pdh-tools?include_prereleases&label=pdh-tools)](https://pypi.org/project/pdh-tools/)
 
 PDH is an open, vendor-neutral format for carrying a person's knowledge between
 products, models, and providers without losing its history, structure, or
@@ -41,10 +42,11 @@ package.
 
 ## Quick start
 
-Command line tools (once published on PyPI):
+Command line tools from [PyPI](https://pypi.org/project/pdh-tools/) (drafts are pre-releases, hence `--pre`):
 
 ```sh
-pip install "pdh-tools[reference]"
+pip install --pre "pdh-tools[reference]"
+pdh version
 pdh validate core/examples/self-contained.json --member-root core/examples
 ```
 

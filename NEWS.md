@@ -9,6 +9,7 @@ than the PDH maintainers.
 
 | Date | Item |
 |---|---|
+| 30 Dec 2026 | `pdh-tools` 0.1.0a3 published on PyPI through trusted publishing: [pypi.org/project/pdh-tools](https://pypi.org/project/pdh-tools/). |
 | 30 Dec 2026 | Release 0.1.0-draft.3.1 archived on Zenodo; concept DOI [10.5281/zenodo.25786869](https://doi.org/10.5281/zenodo.25786869). |
 | 30 Dec 2026 | Interop mapping draft with Portable Memory (`.mem`) published: [docs/INTEROP-PORTABLE-MEMORY.md](docs/INTEROP-PORTABLE-MEMORY.md); coordination issue [MacPaw/portable-memory#53](https://github.com/MacPaw/portable-memory/issues/53). |
 | 30 Dec 2026 | First public draft, 0.1.0-draft.3: specification, JSON Schemas, validators, reference reader/writer, synthetic test vectors. |
