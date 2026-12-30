@@ -3,6 +3,7 @@ name: publish
 # Publishes pdh-tools to PyPI when a GitHub release is published.
 # Uses PyPI trusted publishing (OpenID Connect): no token is stored in the repository.
 # One-time setup on PyPI: add a trusted publisher for this repository, workflow "publish.yml", environment "pypi".
+# Then set the repository variable PYPI_PUBLISH to "true"; until then the PyPI job is skipped.
 
 on:
   release:
@@ -28,6 +29,7 @@ jobs:
 
   pypi:
     needs: build
+    if: ${{ vars.PYPI_PUBLISH == 'true' }}
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
