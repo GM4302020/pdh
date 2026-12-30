@@ -33,7 +33,7 @@ package.
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs/GOVERNING-PRINCIPLE.md) | Governing principle: portable, owner-controlled knowledge |
+| [`docs/`](docs/GOVERNING-PRINCIPLE.md) | Governing principle: portable, owner-controlled knowledge; [interoperability with Portable Memory](docs/INTEROP-PORTABLE-MEMORY.md) |
 | [`core/`](core/README.md) | Portable data specification, structure and rules, taxonomy and relations, record types, file ingestion, PDH1 migration boundary, JSON Schema, synthetic examples, validator, tests, and the frozen review baseline |
 | [`security/`](security/README.md) | Threat model, security and sharing contract, wire format, secure-header and sharing-grant schemas, validators, tests |
 | [`reference/`](reference/README.md) | Reference reader/writer for `pdh-secure-1` over the portable data layer, synthetic test vectors, and the PDH1 migration pipeline |
@@ -69,7 +69,7 @@ which defines typed memory kinds, tombstones, and signed manifests but
 deliberately leaves encryption to an outer envelope and has no per-record
 revision chain, declared partial export, or consent model. PDH aims to be
 complementary: an encrypted, history-preserving, consent-aware envelope and
-record model, with a planned two-way `.mem` ⇄ `.pdh` mapping. Other related
+record model, with a two-way `.mem` ⇄ `.pdh` [mapping draft](docs/INTEROP-PORTABLE-MEMORY.md). Other related
 work includes the [Open Memory Protocol](https://github.com/SMJAI/open-memory-protocol),
 the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format),
 MCP knowledge-graph memory servers, and Solid personal data stores.
